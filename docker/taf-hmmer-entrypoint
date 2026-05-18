@@ -1,0 +1,44 @@
+#!/bin/sh
+set -eu
+
+show_help() {
+  cat <<'EOF'
+HMMER 3.4 command suite
+
+Use explicit command mode for normal work:
+  taf-hmmer hmmbuild seed.hmm seed.sto
+  taf-hmmer hmmsearch seed.hmm proteins.fa
+  taf-hmmer hmmpress profiles.hmm
+  taf-hmmer hmmscan profiles.hmm query.fa
+  taf-hmmer phmmer query.fa proteins.fa
+  taf-hmmer nhmmer dna_query.fa dna_targets.fa
+  taf-hmmer esl-reformat fasta alignment.sto
+
+Common HMMER commands:
+  hmmbuild, hmmalign, hmmsearch, hmmscan, hmmpress
+  phmmer, jackhmmer, nhmmer, nhmmscan
+  hmmfetch, hmmstat, hmmemit, hmmlogo, hmmconvert
+  hmmpgmd, hmmpgmd_shard, makehmmerdb, hmmsim, alimask
+
+Easel miniapps are also installed:
+  easel, esl-reformat, esl-seqstat, esl-sfetch, esl-afetch,
+  esl-translate, esl-shuffle, esl-alistat, and other esl-* tools.
+
+For upstream help:
+  taf-hmmer hmmbuild -h
+  taf-hmmer hmmsearch -h
+  taf-hmmer esl-reformat -h
+EOF
+}
+
+case "${1:-}" in
+  ""|-h|--help|help)
+    show_help
+    ;;
+  -v|--version|version)
+    hmmbuild -h 2>&1 | sed -n '2p'
+    ;;
+  *)
+    "$@"
+    ;;
+esac
