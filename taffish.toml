@@ -2,7 +2,7 @@
 name = "hmmer"
 kind = "tool"
 version = "3.4"
-release = 1
+release = 2
 license = "Apache-2.0"
 main = "src/main.taf"
 
@@ -23,7 +23,7 @@ pipe = true
 command_mode = true
 
 [container]
-image = "ghcr.io/taffish/hmmer:3.4-r1"
+image = "ghcr.io/taffish/hmmer:3.4-r2"
 dockerfile = "docker/Dockerfile"
 build_platforms = "linux/amd64"
 

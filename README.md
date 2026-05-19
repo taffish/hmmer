@@ -16,6 +16,10 @@ taf-hmmer hmmscan profiles.hmm query.fa
 
 Running `taf-hmmer` without an upstream command prints a compact suite summary.
 
+Release `3.4-r2` is a help-only TAFFISH update. It keeps the upstream software,
+Dockerfile, runtime dependencies, smoke tests, and command behavior unchanged
+from `3.4-r1`, and refreshes the terminal `taf-hmmer --help` text.
+
 ## Installation
 
 Install from the public TAFFISH Hub index:
@@ -28,7 +32,7 @@ taf install hmmer
 Install the exact release:
 
 ```sh
-taf install hmmer 3.4-r1
+taf install hmmer 3.4-r2
 ```
 
 For local testing before the app is published to the public index:
@@ -140,9 +144,9 @@ upstream command's help output for its complete option list.
 ```text
 name: hmmer
 command: taf-hmmer
-version: 3.4-r1
+version: 3.4-r2
 kind: tool
-image: ghcr.io/taffish/hmmer:3.4-r1
+image: ghcr.io/taffish/hmmer:3.4-r2
 ```
 
 ## Container
